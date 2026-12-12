@@ -26,6 +26,11 @@
 </main>
 <script>
   const params = new URLSearchParams(location.search);
+  // Sign-ins started from the publisher on this computer go straight back to it; the code
+  // never leaves this browser and this computer.
+  if ((params.get("state") || "").startsWith("local8770.")) {
+    location.replace("http://127.0.0.1:8770/oauth" + location.search);
+  }
   const msg = document.getElementById("msg");
   const box = document.getElementById("code");
   const copy = document.getElementById("copy");
