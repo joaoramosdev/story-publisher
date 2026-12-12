@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Authorization · Story Channels Publisher</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  code { display: block; padding: 14px; background: #fffdf8; border: 1px solid var(--rule); word-break: break-all; font-size: 15px; }
+  button { margin-top: 12px; font: inherit; padding: 8px 16px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">Story Channels Publisher</div>
+<h1>Authorization</h1>
+</header>
+<p id="msg">Reading the authorization result&hellip;</p>
+<code id="code" hidden></code>
+<button id="copy" type="button" hidden>Copy code</button>
+<p>This page only shows the code in your own browser. It does not store it or send it anywhere. Paste it into the sign-in script on your computer within a few minutes; it works once.</p>
+<footer><a href="./">Home</a> <a href="privacy.html">Privacy Policy</a></footer>
+</main>
+<script>
+  const params = new URLSearchParams(location.search);
+  const msg = document.getElementById("msg");
+  const box = document.getElementById("code");
+  const copy = document.getElementById("copy");
+  const code = params.get("code");
+  if (params.get("error")) {
+    msg.textContent = "Authorization was not completed: " + (params.get("error_description") || params.get("error"));
+  } else if (code) {
+    msg.textContent = "Authorized. Copy this code into the sign-in script:";
+    box.textContent = code;
+    box.hidden = false;
+    copy.hidden = false;
+    copy.addEventListener("click", () => navigator.clipboard.writeText(code).then(() => { copy.textContent = "Copied"; }));
+    history.replaceState(null, "", location.pathname);
+  } else {
+    msg.textContent = "No authorization code in this link.";
+  }
+</script>
+</body>
+</html>
