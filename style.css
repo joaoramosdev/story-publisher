@@ -1,0 +1,13 @@
+:root { --ink: #16130f; --paper: #f4efe6; --rule: #c9bfae; --accent: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.65 Georgia, "Times New Roman", serif; }
+main { max-width: 680px; margin: 0 auto; padding: 56px 24px 80px; }
+header { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 32px; }
+.brand { font: 700 13px/1 "Courier New", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 40px; line-height: 1.1; margin: 10px 0 0; }
+h2 { font-size: 20px; margin: 36px 0 8px; border-top: 1px solid var(--rule); padding-top: 20px; }
+nav a, footer a { color: var(--ink); margin-right: 18px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { margin-top: 56px; font-size: 14px; color: #5c554b; }
+.updated { font-size: 14px; color: #5c554b; }
